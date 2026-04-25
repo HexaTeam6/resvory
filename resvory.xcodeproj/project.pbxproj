@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		86E2236F2F671152004EDB1F /* ComposableArchitecture in Frameworks */ = {isa = PBXBuildFile; productRef = 86ED19102F666D10001E5601 /* ComposableArchitecture */; };
+		86E223702F671152004EDB1F /* SwiftCheck in Frameworks */ = {isa = PBXBuildFile; productRef = 86ED19112F666D10001E5601 /* SwiftCheck */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		86ED18CD2F666C3C001E5601 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -52,6 +57,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				86E2236F2F671152004EDB1F /* ComposableArchitecture in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -59,6 +65,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				86E223702F671152004EDB1F /* SwiftCheck in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -112,6 +119,7 @@
 			);
 			name = resvory;
 			packageProductDependencies = (
+				86ED19102F666D10001E5601 /* ComposableArchitecture */,
 			);
 			productName = resvory;
 			productReference = 86ED18BC2F666C3B001E5601 /* resvory.app */;
@@ -135,6 +143,7 @@
 			);
 			name = resvoryTests;
 			packageProductDependencies = (
+				86ED19112F666D10001E5601 /* SwiftCheck */,
 			);
 			productName = resvoryTests;
 			productReference = 86ED18CC2F666C3C001E5601 /* resvoryTests.xctest */;
@@ -195,6 +204,10 @@
 			);
 			mainGroup = 86ED18B32F666C3B001E5601;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				86ED19002F666D00001E5601 /* XCRemoteSwiftPackageReference "swift-composable-architecture" */,
+				86ED19012F666D00001E5601 /* XCRemoteSwiftPackageReference "SwiftCheck" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 86ED18BD2F666C3B001E5601 /* Products */;
 			projectDirPath = "";
@@ -321,7 +334,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
@@ -378,7 +391,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
@@ -399,6 +412,7 @@
 				DEVELOPMENT_TEAM = TA2QY986U9;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -428,6 +442,7 @@
 				DEVELOPMENT_TEAM = TA2QY986U9;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -558,6 +573,38 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		86ED19002F666D00001E5601 /* XCRemoteSwiftPackageReference "swift-composable-architecture" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/pointfreeco/swift-composable-architecture";
+			requirement = {
+				kind = exactVersion;
+				version = 1.12.1;
+			};
+		};
+		86ED19012F666D00001E5601 /* XCRemoteSwiftPackageReference "SwiftCheck" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/typelift/SwiftCheck";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.12.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		86ED19102F666D10001E5601 /* ComposableArchitecture */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 86ED19002F666D00001E5601 /* XCRemoteSwiftPackageReference "swift-composable-architecture" */;
+			productName = ComposableArchitecture;
+		};
+		86ED19112F666D10001E5601 /* SwiftCheck */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 86ED19012F666D00001E5601 /* XCRemoteSwiftPackageReference "SwiftCheck" */;
+			productName = SwiftCheck;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 86ED18B42F666C3B001E5601 /* Project object */;
 }
