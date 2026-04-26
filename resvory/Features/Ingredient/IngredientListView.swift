@@ -7,33 +7,17 @@ struct IngredientListView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                // Header
-                HStack {
-                    Text("Ingredients")
-                        .font(.custom("Playfair Display", size: 32).weight(.bold))
-                        .foregroundStyle(Color.resvoryDark)
-                    Spacer()
-                    Button {
-                        store.send(.addIngredientTapped)
-                    } label: {
-                        Image(systemName: "plus")
-                            .font(.system(size: 18, weight: .semibold))
-                            .foregroundStyle(.white)
-                            .frame(width: 44, height: 44)
-                            .background(Color.resvoryOrange)
-                            .clipShape(Circle())
-                    }
+                TabHeaderView(title: "Ingredients") {
+                    store.send(.addIngredientTapped)
                 }
-                .padding(.horizontal, 20)
-                .padding(.top, 12)
 
                 // Search bar
                 SearchBarView(
                     text: $store.searchText.sending(\.searchTextChanged),
                     placeholder: "Search ingredients..."
                 )
-                .padding(.horizontal, 20)
-                .padding(.top, 12)
+                .padding(.horizontal, DS.Spacing.pagePadding)
+                .padding(.top, DS.Spacing.xl)
 
                 if store.filteredIngredients.isEmpty {
                     Spacer()

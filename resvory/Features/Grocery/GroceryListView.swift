@@ -7,15 +7,7 @@ struct GroceryListView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                // Header
-                HStack {
-                    Text("Groceries")
-                        .font(.custom("Playfair Display", size: 32).weight(.bold))
-                        .foregroundStyle(Color.resvoryDark)
-                    Spacer()
-                }
-                .padding(.horizontal, 20)
-                .padding(.top, 12)
+                TabHeaderView(title: "Groceries")
 
                 if store.availableMealPlans.isEmpty {
                     Spacer()

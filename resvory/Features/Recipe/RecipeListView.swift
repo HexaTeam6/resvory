@@ -7,33 +7,17 @@ struct RecipeListView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                // Header
-                HStack {
-                    Text("Recipes")
-                        .font(AppFont.poppins(.bold, size: 28))
-                        .foregroundStyle(Color.resvoryDark)
-                    Spacer()
-                    Button {
-                        store.send(.addRecipeTapped)
-                    } label: {
-                        Image(systemName: "plus")
-                            .font(.system(size: 20, weight: .semibold))
-                            .foregroundStyle(.white)
-                            .frame(width: 36, height: 36)
-                            .background(Color.resvoryOrange)
-                            .clipShape(Circle())
-                    }
+                TabHeaderView(title: "Recipes") {
+                    store.send(.addRecipeTapped)
                 }
-                .padding(.horizontal, 24)
-                .padding(.top, 12)
 
                 // Search bar
                 SearchBarView(
                     text: $store.searchText.sending(\.searchTextChanged),
                     placeholder: "Search recipes..."
                 )
-                .padding(.horizontal, 24)
-                .padding(.top, 16)
+                .padding(.horizontal, DS.Spacing.pagePadding)
+                .padding(.top, DS.Spacing.xl)
 
                 // Filter tabs
                 HStack(spacing: 8) {

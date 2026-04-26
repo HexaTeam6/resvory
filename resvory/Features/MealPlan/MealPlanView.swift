@@ -14,24 +14,24 @@ struct MealPlanListView: View {
                 // Header
                 HStack {
                     Text("Meal Plan")
-                        .font(.custom("Playfair Display", size: 32).weight(.bold))
-                        .foregroundStyle(Color.resvoryDark)
+                        .font(DS.Typography.pageTitle)
+                        .foregroundStyle(DS.Colors.textPrimary)
                     Spacer()
                     Button {
                         store.send(.createMealPlanTapped)
                         if coachmark.step == 1 { coachmark.next() }
                     } label: {
                         Image(systemName: "plus")
-                            .font(.system(size: 18, weight: .semibold))
+                            .font(.system(size: 20, weight: .semibold))
                             .foregroundStyle(.white)
-                            .frame(width: 44, height: 44)
-                            .background(Color.resvoryOrange)
+                            .frame(width: DS.Size.navButton, height: DS.Size.navButton)
+                            .background(DS.Colors.primary)
                             .clipShape(Circle())
                     }
                     .coachmarkSpotlight(coachmark.step == 1)
                 }
-                .padding(.horizontal, 20)
-                .padding(.top, 12)
+                .padding(.horizontal, DS.Spacing.pagePadding)
+                .padding(.top, DS.Spacing.lg)
 
                 // Duration filter chips
                 HStack(spacing: 10) {
@@ -495,32 +495,47 @@ struct MealPlanEditorView: View {
 
     var body: some View {
         ZStack {
+        VStack(spacing: 0) {
+            FormHeaderView(
+                title: store.editingMealPlan != nil ? "Edit Meal Plan" : "New Meal Plan",
+                onBack: { dismiss() }
+            ) {
+                Button {
+                    store.send(.saveMealPlan)
+                    if coachmark.step == 5 { coachmark.next() }
+                } label: {
+                    Text("Save")
+                        .primaryButtonStyle()
+                }
+                .coachmarkSpotlight(coachmark.step == 5)
+            }
+
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 // Duration selector cards
-                VStack(alignment: .leading, spacing: 10) {
+                VStack(alignment: .leading, spacing: DS.Spacing.md) {
                     Text("Duration")
-                        .font(.custom("Poppins-SemiBold", size: 14))
-                        .foregroundStyle(Color.resvoryDark)
+                        .font(DS.Typography.bodySemiBold)
+                        .foregroundStyle(DS.Colors.textPrimary)
 
-                    HStack(spacing: 10) {
+                    HStack(spacing: DS.Spacing.md) {
                         ForEach(MealPlanReducer.MealPlanDuration.allCases, id: \.rawValue) { dur in
                             let isSelected = dur.rawValue == store.editingDays.count
                             Button { store.send(.selectDuration(dur)) } label: {
-                                VStack(spacing: 4) {
+                                VStack(spacing: DS.Spacing.xxs) {
                                     Text("\(dur.rawValue)")
                                         .font(.custom("Poppins-Bold", size: 24))
                                     Text(dur.label)
-                                        .font(.custom("Poppins-Regular", size: 11))
+                                        .font(DS.Typography.tiny)
                                 }
-                                .foregroundStyle(isSelected ? Color.resvoryOrange : Color.resvoryGray)
+                                .foregroundStyle(isSelected ? DS.Colors.primary : DS.Colors.textSecondary)
                                 .frame(maxWidth: .infinity)
-                                .padding(.vertical, 14)
-                                .background(Color.resvoryCardBackground)
-                                .clipShape(RoundedRectangle(cornerRadius: 14))
+                                .padding(.vertical, DS.Spacing.cardPadding)
+                                .background(DS.Colors.card)
+                                .clipShape(RoundedRectangle(cornerRadius: DS.Radius.largeButton))
                                 .overlay(
-                                    RoundedRectangle(cornerRadius: 14)
-                                        .stroke(isSelected ? Color.resvoryOrange : Color.resvorySearchBg, lineWidth: isSelected ? 2 : 1)
+                                    RoundedRectangle(cornerRadius: DS.Radius.largeButton)
+                                        .stroke(isSelected ? DS.Colors.primary : DS.Colors.inputBackground, lineWidth: isSelected ? 2 : DS.Border.width)
                                 )
                             }
                         }
@@ -531,10 +546,10 @@ struct MealPlanEditorView: View {
                 ValidationErrorBanner(errors: store.validationErrors)
 
                 // Start date picker
-                VStack(alignment: .leading, spacing: 10) {
+                VStack(alignment: .leading, spacing: DS.Spacing.md) {
                     Text("Start Date")
-                        .font(.custom("Poppins-SemiBold", size: 14))
-                        .foregroundStyle(Color.resvoryDark)
+                        .font(DS.Typography.bodySemiBold)
+                        .foregroundStyle(DS.Colors.textPrimary)
 
                     DatePicker(
                         "",
@@ -546,16 +561,16 @@ struct MealPlanEditorView: View {
                     )
                     .datePickerStyle(.compact)
                     .labelsHidden()
-                    .tint(Color.resvoryOrange)
-                    .padding(14)
+                    .tint(DS.Colors.primary)
+                    .padding(DS.Spacing.cardPadding)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Color.resvoryCardBackground)
-                    .clipShape(RoundedRectangle(cornerRadius: 14))
+                    .background(DS.Colors.card)
+                    .clipShape(RoundedRectangle(cornerRadius: DS.Radius.largeButton))
                 }
 
                 Text("Plan Your Meals")
-                    .font(.custom("Poppins-SemiBold", size: 14))
-                    .foregroundStyle(Color.resvoryDark)
+                    .font(DS.Typography.bodySemiBold)
+                    .foregroundStyle(DS.Colors.textPrimary)
 
                 ForEach(store.editingDays) { day in
                     let dayDate = Calendar.current.date(byAdding: .day, value: day.dayIndex, to: store.editingStartDate) ?? store.editingStartDate
@@ -620,47 +635,14 @@ struct MealPlanEditorView: View {
                     .shadow(color: .black.opacity(0.03), radius: 6, x: 0, y: 2)
                 }
 
-                PrimaryButton("Save Meal Plan") {
-                    store.send(.saveMealPlan)
-                    if coachmark.step == 5 { coachmark.next() }
-                }
-                .coachmarkSpotlight(coachmark.step == 5)
                 .padding(.top, 8)
             }
             .padding(20)
         }
-        .background(Color.resvoryBackground)
-        .navigationBarBackButtonHidden(true)
+        } // VStack
+        .background(DS.Colors.background)
+        .navigationBarHidden(true)
         .toolbar(.hidden, for: .tabBar)
-        .navigationTitle(store.editingMealPlan != nil ? "Edit Meal Plan" : "New Meal Plan")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .topBarLeading) {
-                Button { dismiss() } label: {
-                    Image(systemName: "chevron.left")
-                        .font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(Color.resvoryDark)
-                        .frame(width: 36, height: 36)
-                        .background(Color.resvorySearchBg)
-                        .clipShape(Circle())
-                }
-            }
-            ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    store.send(.saveMealPlan)
-                    if coachmark.step == 5 { coachmark.next() }
-                } label: {
-                    Text("Save")
-                        .font(.custom("Poppins-SemiBold", size: 15))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 20)
-                        .padding(.vertical, 8)
-                        .background(Color.resvoryOrange)
-                        .clipShape(Capsule())
-                }
-                .coachmarkSpotlight(coachmark.step == 5)
-            }
-        }
 
         // Coachmark overlays for steps 2, 3, 5
         // Step 4 is in the bottom sheet — no dim overlay here during step 4
@@ -725,7 +707,7 @@ struct MealPlanEditorView: View {
             GeometryReader { geo in
                 let globalOrigin = geo.frame(in: .global).origin
                 let sr = coachmark.spotlightRect
-                let tooltipBottom = sr.minY - globalOrigin.y - 16
+                let tooltipTop = sr.maxY - globalOrigin.y + 16
 
                 Color.clear
                     .ignoresSafeArea()
@@ -744,7 +726,7 @@ struct MealPlanEditorView: View {
                             onSkip: { coachmark.finish() }
                         )
                         .padding(.horizontal, 30)
-                        .offset(y: sr.height > 0 ? max(tooltipBottom - 200, 40) : 400)
+                        .offset(y: sr.height > 0 ? tooltipTop : 400)
                     }
             }
             .ignoresSafeArea()

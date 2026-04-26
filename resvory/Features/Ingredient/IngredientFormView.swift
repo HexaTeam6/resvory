@@ -9,162 +9,117 @@ struct IngredientFormView: View {
     private let units = ["gram", "kg", "pcs", "ml", "liter", "tbsp", "tsp", "cloves"]
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
-                ValidationErrorBanner(errors: store.validationErrors)
+        VStack(spacing: 0) {
+            FormHeaderView(
+                title: store.isEditing ? "Edit Ingredient" : "New Ingredient",
+                onBack: { dismiss() },
+                onSave: { store.send(.saveTapped) }
+            )
 
-                // Name
-                formField("Ingredient Name *") {
-                    TextField("e.g. Chicken Breast", text: $store.name.sending(\.setName))
-                        .textFieldStyle(.plain)
-                        .foregroundStyle(Color.resvoryDark)
-                        .font(.custom("Poppins-Regular", size: 16))
-                        .padding(14)
-                        .background(Color.resvoryCardBackground)
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 12)
-                                .stroke(Color.resvorySearchBg, lineWidth: 1)
-                        )
-                }
+            ScrollView {
+                VStack(alignment: .leading, spacing: DS.Spacing.pagePadding) {
+                    ValidationErrorBanner(errors: store.validationErrors)
 
-                // Category chips
-                formField("Category") {
-                    FlowLayout(spacing: 8) {
-                        ForEach(categories, id: \.self) { cat in
-                            Button {
-                                store.send(.setCategory(cat))
-                            } label: {
-                                Text(cat)
-                                    .font(.custom("Poppins-Medium", size: 13))
-                                    .foregroundStyle(store.category == cat ? .white : Color.resvoryDark)
-                                    .padding(.horizontal, 16)
-                                    .padding(.vertical, 8)
-                                    .background(store.category == cat ? Color.resvoryOrange : Color.resvoryCardBackground)
-                                    .clipShape(Capsule())
-                                    .overlay(
-                                        Capsule()
-                                            .stroke(store.category == cat ? Color.clear : Color.resvoryGray.opacity(0.3), lineWidth: 1)
-                                    )
-                            }
-                        }
-                    }
-                }
-
-                // Default Unit chips
-                formField("Default Unit *") {
-                    FlowLayout(spacing: 8) {
-                        ForEach(units, id: \.self) { unit in
-                            Button {
-                                store.send(.setDefaultUnit(unit))
-                            } label: {
-                                Text(unit)
-                                    .font(.custom("Poppins-Medium", size: 13))
-                                    .foregroundStyle(store.defaultUnit == unit ? .white : Color.resvoryDark)
-                                    .padding(.horizontal, 16)
-                                    .padding(.vertical, 8)
-                                    .background(store.defaultUnit == unit ? Color.resvoryOrange : Color.resvoryCardBackground)
-                                    .clipShape(Capsule())
-                                    .overlay(
-                                        Capsule()
-                                            .stroke(store.defaultUnit == unit ? Color.clear : Color.resvoryGray.opacity(0.3), lineWidth: 1)
-                                    )
-                            }
-                        }
-                    }
-                }
-
-                // Expiry Duration with stepper
-                formField("Expiry Duration (days) *") {
-                    HStack(spacing: 12) {
-                        Button {
-                            if store.expiryDurationDays > 1 {
-                                store.send(.setExpiryDuration(store.expiryDurationDays - 1))
-                            }
-                        } label: {
-                            Image(systemName: "minus")
-                                .font(.system(size: 16, weight: .semibold))
-                                .foregroundStyle(Color.resvoryDark)
-                                .frame(width: 44, height: 44)
-                                .background(Color.resvorySearchBg)
-                                .clipShape(RoundedRectangle(cornerRadius: 10))
-                        }
-
-                        IntField(placeholder: "7", value: $store.expiryDurationDays.sending(\.setExpiryDuration))
+                    // Name
+                    FormFieldView("Ingredient Name", required: true) {
+                        TextField("e.g. Chicken Breast", text: $store.name.sending(\.setName))
                             .textFieldStyle(.plain)
-                            .foregroundStyle(Color.resvoryDark)
-                            .font(.custom("Poppins-Medium", size: 18))
-                            .frame(maxWidth: .infinity)
-                            .padding(10)
-                            .background(Color.resvoryCardBackground)
-                            .clipShape(RoundedRectangle(cornerRadius: 10))
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 10)
-                                    .stroke(Color.resvorySearchBg, lineWidth: 1)
-                            )
+                            .foregroundStyle(DS.Colors.textPrimary)
+                            .font(DS.Typography.input)
+                            .inputStyle()
+                    }
 
-                        Button {
-                            store.send(.setExpiryDuration(store.expiryDurationDays + 1))
-                        } label: {
-                            Image(systemName: "plus")
-                                .font(.system(size: 16, weight: .semibold))
-                                .foregroundStyle(Color.resvoryDark)
-                                .frame(width: 44, height: 44)
-                                .background(Color.resvorySearchBg)
-                                .clipShape(RoundedRectangle(cornerRadius: 10))
+                    // Category chips
+                    FormFieldView("Category") {
+                        FlowLayout(spacing: DS.Spacing.sm) {
+                            ForEach(categories, id: \.self) { cat in
+                                Button { store.send(.setCategory(cat)) } label: {
+                                    Text(cat)
+                                        .font(DS.Typography.smallMedium)
+                                        .foregroundStyle(store.category == cat ? .white : DS.Colors.textPrimary)
+                                        .padding(.horizontal, DS.Spacing.xl)
+                                        .padding(.vertical, DS.Spacing.sm)
+                                        .background(store.category == cat ? DS.Colors.primary : DS.Colors.card)
+                                        .clipShape(Capsule())
+                                        .overlay(
+                                            Capsule()
+                                                .stroke(store.category == cat ? Color.clear : DS.Colors.textSecondary.opacity(DS.Opacity.backdrop), lineWidth: DS.Border.width)
+                                        )
+                                }
+                            }
                         }
                     }
 
-                    Text("How many days this ingredient stays fresh after purchase")
-                        .font(.custom("Poppins-Regular", size: 12))
-                        .foregroundStyle(Color.resvoryGray)
-                }
-            }
-            .padding(20)
-        }
-        .scrollDismissesKeyboard(.interactively)
-        .dismissKeyboardOnTap()
-        .background(Color.resvoryBackground)
-        .toolbar(.hidden, for: .tabBar)
-        .navigationBarBackButtonHidden(true)
-        .navigationTitle(store.isEditing ? "Edit Ingredient" : "New Ingredient")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .topBarLeading) {
-                Button {
-                    dismiss()
-                } label: {
-                    Image(systemName: "chevron.left")
-                        .font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(Color.resvoryDark)
-                        .frame(width: 36, height: 36)
-                        .background(Color.resvorySearchBg)
-                        .clipShape(Circle())
-                }
-            }
-            ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    store.send(.saveTapped)
-                } label: {
-                    Text("Save")
-                        .font(.custom("Poppins-SemiBold", size: 15))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 20)
-                        .padding(.vertical, 8)
-                        .background(Color.resvoryOrange)
-                        .clipShape(Capsule())
-                }
-            }
-        }
-    }
+                    // Default Unit chips
+                    FormFieldView("Default Unit", required: true) {
+                        FlowLayout(spacing: DS.Spacing.sm) {
+                            ForEach(units, id: \.self) { unit in
+                                Button { store.send(.setDefaultUnit(unit)) } label: {
+                                    Text(unit)
+                                        .font(DS.Typography.smallMedium)
+                                        .foregroundStyle(store.defaultUnit == unit ? .white : DS.Colors.textPrimary)
+                                        .padding(.horizontal, DS.Spacing.xl)
+                                        .padding(.vertical, DS.Spacing.sm)
+                                        .background(store.defaultUnit == unit ? DS.Colors.primary : DS.Colors.card)
+                                        .clipShape(Capsule())
+                                        .overlay(
+                                            Capsule()
+                                                .stroke(store.defaultUnit == unit ? Color.clear : DS.Colors.textSecondary.opacity(DS.Opacity.backdrop), lineWidth: DS.Border.width)
+                                        )
+                                }
+                            }
+                        }
+                    }
 
-    private func formField<Content: View>(_ label: String, @ViewBuilder content: () -> Content) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(label)
-                .font(.custom("Poppins-SemiBold", size: 14))
-                .foregroundStyle(Color.resvoryDark)
-            content()
+                    // Expiry Duration with stepper
+                    FormFieldView("Expiry Duration (days)", required: true) {
+                        HStack(spacing: DS.Spacing.lg) {
+                            Button {
+                                if store.expiryDurationDays > 1 {
+                                    store.send(.setExpiryDuration(store.expiryDurationDays - 1))
+                                }
+                            } label: {
+                                Image(systemName: "minus")
+                                    .font(.system(size: DS.IconSize.small, weight: .semibold))
+                                    .foregroundStyle(DS.Colors.textPrimary)
+                                    .frame(width: DS.Size.stepper, height: DS.Size.stepper)
+                                    .background(DS.Colors.inputBackground)
+                                    .clipShape(RoundedRectangle(cornerRadius: DS.Radius.smallButton))
+                            }
+
+                            IntField(placeholder: "7", value: $store.expiryDurationDays.sending(\.setExpiryDuration))
+                                .textFieldStyle(.plain)
+                                .foregroundStyle(DS.Colors.textPrimary)
+                                .font(DS.Typography.sectionTitle)
+                                .frame(maxWidth: .infinity)
+                                .inputStyle()
+
+                            Button {
+                                store.send(.setExpiryDuration(store.expiryDurationDays + 1))
+                            } label: {
+                                Image(systemName: "plus")
+                                    .font(.system(size: DS.IconSize.small, weight: .semibold))
+                                    .foregroundStyle(.white)
+                                    .frame(width: DS.Size.stepper, height: DS.Size.stepper)
+                                    .background(DS.Colors.primary)
+                                    .clipShape(RoundedRectangle(cornerRadius: DS.Radius.smallButton))
+                            }
+                        }
+
+                        Text("How many days this ingredient stays fresh after purchase")
+                            .font(DS.Typography.caption)
+                            .foregroundStyle(DS.Colors.textSecondary)
+                    }
+                }
+                .padding(.horizontal, DS.Spacing.pagePadding)
+                .padding(.bottom, DS.Spacing.scrollBottom)
+            }
+            .scrollDismissesKeyboard(.interactively)
         }
+        .dismissKeyboardOnTap()
+        .background(DS.Colors.background)
+        .navigationBarHidden(true)
+        .toolbar(.hidden, for: .tabBar)
     }
 }
 

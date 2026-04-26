@@ -330,62 +330,11 @@ struct RecipeDetailView: View {
     // MARK: - Delete Confirmation Modal
 
     private var deleteConfirmationModal: some View {
-        ZStack {
-            Color.black.opacity(0.3)
-                .ignoresSafeArea()
-                .background(.ultraThinMaterial)
-                .onTapGesture { store.send(.deleteCancelled) }
-
-            VStack(spacing: 16) {
-                // Trash icon
-                Image(systemName: "trash")
-                    .font(.system(size: 22))
-                    .foregroundStyle(Color.resvoryRed)
-                    .frame(width: 56, height: 56)
-                    .background(Color.resvoryRed.opacity(0.08))
-                    .clipShape(Circle())
-
-                // Text
-                VStack(spacing: 6) {
-                    Text("Delete Recipe?")
-                        .font(.custom("Poppins-Bold", size: 18))
-                        .foregroundStyle(Color.resvoryDark)
-
-                    Text("Are you sure you want to delete \"\(store.recipe.name)\"? This action cannot be undone.")
-                        .font(.custom("Poppins-Regular", size: 14))
-                        .foregroundStyle(Color.resvoryGray)
-                        .multilineTextAlignment(.center)
-                }
-
-                // Buttons
-                HStack(spacing: 10) {
-                    Button { store.send(.deleteCancelled) } label: {
-                        Text("Cancel")
-                            .font(.custom("Poppins-SemiBold", size: 15))
-                            .foregroundStyle(Color.resvoryDark)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 14)
-                            .background(Color.resvorySearchBg)
-                            .clipShape(RoundedRectangle(cornerRadius: 12))
-                    }
-
-                    Button { store.send(.deleteConfirmed) } label: {
-                        Text("Delete")
-                            .font(.custom("Poppins-SemiBold", size: 15))
-                            .foregroundStyle(.white)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 14)
-                            .background(Color.resvoryRed)
-                            .clipShape(RoundedRectangle(cornerRadius: 12))
-                    }
-                }
-            }
-            .padding(.top, 28)
-            .padding(.horizontal, 24)
-            .padding(.bottom, 20)
-            .frame(width: 300)
-            .background(Color.white)
-            .clipShape(RoundedRectangle(cornerRadius: 20))
-        }
+        ConfirmationDialogView(
+            title: "Delete Recipe?",
+            message: "Are you sure you want to delete \"\(store.recipe.name)\"? This action cannot be undone.",
+            onCancel: { store.send(.deleteCancelled) },
+            onConfirm: { store.send(.deleteConfirmed) }
+        )
     }
 }

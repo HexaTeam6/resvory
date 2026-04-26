@@ -16,23 +16,9 @@ struct FridgeListView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                // Header
-                HStack {
-                    Text("My Fridge")
-                        .font(.custom("Playfair Display", size: 32).weight(.bold))
-                        .foregroundStyle(Color.resvoryDark)
-                    Spacer()
-                    Button { store.send(.addFridgeItemTapped) } label: {
-                        Image(systemName: "plus")
-                            .font(.system(size: 18, weight: .semibold))
-                            .foregroundStyle(.white)
-                            .frame(width: 44, height: 44)
-                            .background(Color.resvoryOrange)
-                            .clipShape(Circle())
-                    }
+                TabHeaderView(title: "My Fridge") {
+                    store.send(.addFridgeItemTapped)
                 }
-                .padding(.horizontal, 20)
-                .padding(.top, 12)
 
                 if store.fridgeItems.isEmpty {
                     Spacer()
